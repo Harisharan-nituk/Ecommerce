@@ -64,11 +64,16 @@ async function testLogin(email, password) {
 
 async function testSuperAdminLogin() {
   console.log('\n👑 Testing Super Admin Login...\n');
+
+  if (!process.env.SUPER_ADMIN_EMAIL || !process.env.SUPER_ADMIN_PASSWORD) {
+    console.log('Set SUPER_ADMIN_EMAIL and SUPER_ADMIN_PASSWORD in .env to run this check.');
+    return null;
+  }
   
   try {
     const response = await axios.post(`${API_GATEWAY_URL}/gateway/auth/login`, {
-      email: 'harisharan284@gmail.com',
-      password: 'Hari@1801',
+      email: process.env.SUPER_ADMIN_EMAIL,
+      password: process.env.SUPER_ADMIN_PASSWORD,
     });
 
     if (response.data.success) {

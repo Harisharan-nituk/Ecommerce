@@ -16,9 +16,9 @@ for (const envPath of envPaths) {
   }
 }
 
-// If still no MONGODB_CONNECTION_STRING, use default
 if (!process.env.MONGODB_CONNECTION_STRING) {
-  process.env.MONGODB_CONNECTION_STRING = 'mongodb+srv://harisharan284_db_user:Placement40lpa@backend-development.pfqwa4a.mongodb.net/portfolioDB?retryWrites=true&w=majority';
+  console.error('MONGODB_CONNECTION_STRING is not defined in .env');
+  process.exit(1);
 }
 const mongoose = require('mongoose');
 const { hashPassword } = require('../src/utils/encryption');
@@ -28,11 +28,16 @@ const logger = require('../src/utils/logger');
 
 const createSuperAdmin = async () => {
   const MONGODB_CONNECTION_STRING = process.env.MONGODB_CONNECTION_STRING;
-  const SUPER_ADMIN_EMAIL = 'harisharan284@gmail.com';
-  const SUPER_ADMIN_MOBILE = '8447173197';
-  const SUPER_ADMIN_PASSWORD = 'Hari@1801';
-  const SUPER_ADMIN_FIRST_NAME = 'Harisharan';
-  const SUPER_ADMIN_LAST_NAME = 'Admin';
+  const SUPER_ADMIN_EMAIL = process.env.SUPER_ADMIN_EMAIL;
+  const SUPER_ADMIN_MOBILE = process.env.SUPER_ADMIN_MOBILE;
+  const SUPER_ADMIN_PASSWORD = process.env.SUPER_ADMIN_PASSWORD;
+  const SUPER_ADMIN_FIRST_NAME = process.env.SUPER_ADMIN_FIRST_NAME || 'Admin';
+  const SUPER_ADMIN_LAST_NAME = process.env.SUPER_ADMIN_LAST_NAME || 'User';
+
+  if (!SUPER_ADMIN_EMAIL || !SUPER_ADMIN_MOBILE || !SUPER_ADMIN_PASSWORD) {
+    logger.error('SUPER_ADMIN_EMAIL, SUPER_ADMIN_MOBILE, and SUPER_ADMIN_PASSWORD must be set in .env');
+    process.exit(1);
+  }
 
   if (!MONGODB_CONNECTION_STRING) {
     logger.error('MONGODB_CONNECTION_STRING is not defined in .env');
